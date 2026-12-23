@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hairline from "@/components/Hairline";
 import Link from "next/link";
+import Untangle from "./Untangle";
+import * as visuals from "./visuals";
 import styles from "./page.module.css";
 import { SITE_URL } from "@/app/site";
 
 const description =
-  "Robot-learning data collection at RoboForce Inc.: 1,000+ demonstration episodes a day across 10+ stations and 20+ operators — the rigs, the task design, and the translation layer between AI engineers and the floor.";
+  "Leading the team and building the software behind robot-learning data collection at RoboForce Inc.: 1,000+ demonstration episodes a day across 10+ stations and 20+ operators.";
 
 export const metadata: Metadata = {
-  title: "Teleoperation at Scale",
+  title: "I Teach People to Teach Robots",
   description,
   alternates: {
     canonical: "/roboforce",
   },
   openGraph: {
-    title: "Teleoperation at Scale — Jonathan Goenadibrata",
+    title: "I Teach People to Teach Robots — Jonathan Goenadibrata",
     description,
     url: "/roboforce",
     // TODO: swap for a station photo / operator-UI screenshot when available.
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Teleoperation at Scale — Jonathan Goenadibrata",
+    title: "I Teach People to Teach Robots — Jonathan Goenadibrata",
     description,
     images: ["/images/headshot.jpg"],
   },
@@ -48,17 +50,17 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Teleoperation at Scale",
+          name: "I Teach People to Teach Robots",
           item: pageUrl,
         },
       ],
     },
     {
       "@type": "CreativeWork",
-      name: "Teleoperation at Scale — Robot Learning Data at RoboForce Inc.",
+      name: "I Teach People to Teach Robots — Robot Learning Data at RoboForce Inc.",
       datePublished: "2026-04-01",
       keywords:
-        "teleoperation, robot learning, demonstration data collection, Vision-Language-Action models, VLA training data, GELLO, UMI, Universal Robots UR5e, RoboForce Titan, data operations",
+        "teleoperation, robot learning, demonstration data collection, Vision-Language-Action models, VLA training data, GELLO, UMI, Universal Robots UR5e, RoboForce Titan, data operations, team leadership, ROS 2, Python",
       about: [
         { "@type": "Thing", name: "Robot learning data collection" },
         { "@type": "Thing", name: "Vision-Language-Action models" },
@@ -75,9 +77,9 @@ const jsonLd = {
 
 const heroStats = [
   { value: "1,000+", label: "episodes per day", primary: true },
-  { value: "10+", label: "collection stations" },
-  { value: "20+", label: "operators supported" },
-  { value: "2", label: "daily shifts" },
+  { value: "10+", label: "stations, 2 shifts" },
+  { value: "20+", label: "operators led" },
+  { value: "3x", label: "station efficiency" },
 ];
 
 const heroMeta = [
@@ -91,94 +93,85 @@ const heroMeta = [
   { label: "Output", value: "Demonstration data for VLA training" },
 ];
 
-const capabilities = [
-  {
-    title: "Teleoperation Systems",
-    lead: "The rig is the ceiling on everything downstream.",
-    desc: "I improve the setup in hardware and software. Every gain multiplies across 20+ operators at once.",
-  },
-  {
-    title: "Task Design & SOPs",
-    lead: "I write the SOPs from doing the task, not from watching it.",
-    desc: "Not just the procedure — the specific way of performing it that a human repeats without drifting and a model can still learn.",
-  },
-  {
-    title: "Team Operations",
-    lead: "Hiring through performance review, built as systems that run themselves.",
-    desc: "Interviewing, onboarding, training, daily summaries, scheduling, reviews, continuous feedback — automated wherever it would otherwise become recurring manual work.",
-  },
-  {
-    title: "Station Uptime",
-    lead: "A down station is data that never gets collected.",
-    desc: "I triage failures directly — terminal, logs, ROS 2 graph — and work with engineering on the rest.",
-  },
+const team = [
+  { title: "SOPs", desc: "Written from doing the task." },
+  { title: "Training", desc: "Up to speed in 1 week, running solo in 2." },
+  { title: "Operations", desc: "Schedules, reviews, and reports, automated." },
 ];
 
-const pipeline = [
-  { stage: "Data Collection", ours: true },
-  { stage: "Annotation" },
-  { stage: "AI Model" },
-  { stage: "Model Eval" },
-];
-
-const loop = [
+const process = [
   {
-    tag: "01",
-    title: "Requirements",
-    owner: "AI team",
-    detail: "What the models need next, in the AI team's language.",
+    title: "Scope",
+    visual: visuals.propose,
+    details: [
+      { title: "Ask", desc: "What the engineers need." },
+      { title: "Propose", desc: "Useful to them, easy to collect." },
+    ],
   },
   {
-    tag: "02",
-    title: "Task Design",
-    owner: "Me",
-    mine: true,
-    detail: "Turned into an SOP the floor can execute identically every time.",
+    title: "Build",
+    visual: visuals.build,
+    details: [
+      { title: "UI", desc: "Improved live with collectors." },
+      { title: "Stock", desc: "Buy it, find it, or CAD it." },
+    ],
   },
   {
-    tag: "03",
-    title: "Collection",
-    owner: "Me + 20 operators",
-    mine: true,
-    detail: "10+ stations, 2 shifts, rigs kept running.",
+    title: "Run",
+    visual: visuals.track,
+    details: [
+      { title: "Delegate", desc: "Everyone knows what to collect." },
+      { title: "Track", desc: "What's done, what's left." },
+    ],
   },
   {
-    tag: "04",
-    title: "Episodes",
-    owner: "→ training",
-    detail: "1,000+ a day, shipped as demonstration data.",
+    title: "Report",
+    visual: visuals.report,
+    details: [
+      { title: "Update", desc: "Progress back to engineers." },
+      { title: "Repeat", desc: "Edge cases, special projects, final tuning." },
+    ],
   },
 ];
 
 const systems = [
   {
-    title: "Shift Output Tracking",
-    tech: "Python · curses · QR",
-    lead: "A terminal UI, not a web dashboard.",
-    desc: "Stakeholders wanted per-operator output per shift. Operators already work in a Linux terminal, so a TUI meant no context switch and nothing new to log into. QR tracking keeps entry fast on the floor; the same numbers roll up to leadership.",
+    title: "Daily Summary",
+    desc: "Typed by hand at closing, so a missed day was gone. Now it records itself.",
+    tech: "Python · crontab · curses · QR",
+    visual: visuals.daily,
   },
   {
-    title: "Structured Technical Interview",
-    tech: "Rubrics · scoring",
-    lead: "Rubrics, so the interview measures aptitude instead of confidence.",
-    desc: "Collectors come from mostly non-technical backgrounds, so an unstructured interview selects for vocabulary and self-assurance. Explicit scoring plus a guide that walks the interviewer to an objective write-up — same bar for everyone, whoever runs it.",
+    title: "Check-In",
+    desc: "Settings spread by word of mouth, and mismatched data got thrown out. Now every station is checked first.",
+    visual: visuals.checkIn,
+  },
+  {
+    title: "Interviews",
+    desc: "Questions were random, and important ones got missed. Now everyone gets the same questions, one rubric, and a clear cutoff score.",
+    visual: visuals.interviews,
   },
 ];
 
-const directions = [
+const scores = [
+  { name: "Me", score: 2.74 },
+  { name: "Team", score: 2.41 },
+];
+
+const bridge = [
   {
-    from: "Engineers",
-    to: "Collectors",
-    lead: "An instruction that can't survive contact with the floor isn't a requirement yet.",
-    desc: "Requirements arrive in the AI team's language. I turn them into something a non-technical operator can execute identically every time — Linux terminal included.",
+    title: "For Engineers",
+    desc: "I turn their big ideas into a concrete, actionable plan.",
+    visual: visuals.doable,
   },
   {
-    from: "Collectors",
-    to: "Engineers",
-    lead: "What's actually collectable, in terms engineers can design against.",
-    desc: "At what quality, at what rate, which tasks are realistic at volume. That is why targets are reachable and the data comes back as asked.",
+    title: "For Operators",
+    desc: "Programs, SOPs, and bash aliases turn terminal work into a push of a button.",
+    visual: visuals.simplify,
   },
 ];
+
+const RESUME = "/resumes/Tech Resume - Jonathan Goenadibrata.pdf";
 
 const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/jonathangoenadibrata/" },
@@ -203,11 +196,10 @@ export default function RoboforcePage() {
           <div className={styles.heroMain}>
             <div>
               <h1 className={styles.heroTitle}>
-                Teleoperation<br />at Scale
+                I Teach People<br />to Teach Robots
               </h1>
               <p className={styles.heroSub}>
-                20+ operators on real-time robotic control. My job is volume
-                that a model can actually learn from.
+                I built the team, and I build the tools it runs on.
               </p>
             </div>
             <div className={styles.heroFigure}>
@@ -250,181 +242,132 @@ export default function RoboforcePage() {
         <section className={styles.section} aria-labelledby="origin-h">
           <h2 id="origin-h" className={styles.originLead}>
             I was RoboForce&apos;s first data collector.
+            <br />
+            Then I built the team.
           </h2>
           <p className={styles.originBody}>
-            Before the team, the shifts, or the stations, there was one
-            person and one open question, worked out with the AI engineers:
-            what makes a demonstration <em>good</em>? I ran the rigs, tested
-            what models could and couldn&apos;t learn from, and set the
-            quality bar with the people training on it.
-          </p>
-          <p className={styles.originBody}>
-            The SOPs, the training, and the standard the team runs on all
-            trace back to that. Benchmark first, scale second.
+            I set the bar for a <em>good</em> demonstration with the AI
+            engineers. The team still runs on it.
           </p>
         </section>
 
-        {/* ── The tension ──────────────────────────────────────────────── */}
-        <section className={styles.section} aria-labelledby="challenge-h">
-          <h2 id="challenge-h" className={styles.sectionLabel}>
-            The Challenge
+        {/* ── Data quality ─────────────────────────────────────────────── */}
+        <section className={styles.section} aria-labelledby="quality-h">
+          <h2 id="quality-h" className={styles.sectionLabel}>
+            Data Quality
           </h2>
-          <p className={styles.sectionIntro}>
-            Vision-Language-Action models train on human demonstrations.
-            That puts people on the critical path — for two things at once,
-            pulling opposite ways.
+          <p className={styles.result}>
+            A demo has to be good in general, and good for what the engineer
+            wants. A dedicated annotation team checks.
           </p>
-          <div className={styles.tension}>
-            <div className={styles.tensionCol}>
-              <p className={`label ${styles.colLabel}`}>Quantity</p>
-              <p className={styles.colIntro}>
-                Models need <strong>volume</strong>.
-              </p>
-              <p className={styles.colBody}>
-                An idle station collects nothing. A minute spent fighting
-                the rig is a minute lost across 20+ people. Scale comes from
-                the setup, not from asking anyone to work faster.
-              </p>
+          <p className={styles.score}>
+            2.74<span> / 3</span>
+          </p>
+          <ul className={styles.scores}>
+            {scores.map((s) => (
+              <li key={s.name} className={styles.scoreRow}>
+                {s.name}
+                <span className={styles.track} aria-hidden="true">
+                  <span style={{ width: `${(s.score / 3) * 100}%` }} />
+                </span>
+                <span className={styles.scoreValue}>{s.score}</span>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.itemDesc}>
+            My average across all my demos. The team I built from zero averages
+            2.41.
+          </p>
+        </section>
+
+        {/* ── Leading the team ─────────────────────────────────────────── */}
+        <section className={styles.section} aria-labelledby="team-h">
+          <h2 id="team-h" className={styles.sectionLabel}>
+            Leading the Team
+          </h2>
+          <p className={styles.result}>
+            From everyone&apos;s own way to one shared way.
+          </p>
+          <div className={styles.lead}>
+            <div className={styles.panel}>
+              <Untangle />
             </div>
-
-            <div className={styles.tensionDivider} aria-hidden="true" />
-
-            <div className={styles.tensionCol}>
-              <p className={`label ${styles.colLabel}`}>Quality</p>
-              <p className={styles.colIntro}>
-                Models need <strong>consistency</strong>.
-              </p>
-              <p className={styles.colBody}>
-                A demonstration the model can&apos;t learn from is worse
-                than none — it costs time, then teaches the wrong thing.
-                Twenty operators solving a task twenty ways is a dataset with
-                no signal.
-              </p>
+            <div className={styles.team}>
+              {team.map((t) => (
+                <div key={t.title}>
+                  <h3 className={styles.itemTitle}>{t.title}</h3>
+                  <p className={styles.itemDesc}>{t.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ── Callout ──────────────────────────────────────────────────── */}
-        <div className={styles.callout}>
-          <p className={styles.calloutText}>
-            Every task has two answers: the way a human can repeat a
-            hundred times without drifting, and the way a model can learn.
-            The job is the overlap.
-          </p>
-        </div>
-
-        {/* ── The loop ─────────────────────────────────────────────────── */}
-        <section className={styles.section} aria-labelledby="flow-h">
-          <h2 id="flow-h" className={styles.sectionLabel}>
-            Where We Sit
+        {/* ── Bridging both sides ──────────────────────────────────────── */}
+        <section className={styles.section} aria-labelledby="bridge-h">
+          <h2 id="bridge-h" className={styles.sectionLabel}>
+            Bridging Both Sides
           </h2>
-          <p className={styles.sectionIntro}>
-            Data collection is the first stage of the project pipeline.
-            Everything after it inherits the ceiling we set.
-          </p>
-          <ol className={styles.pipeline}>
-            {pipeline.map((p) => (
-              <li
-                key={p.stage}
-                className={
-                  p.ours
-                    ? `${styles.pipeCell} ${styles.pipeCellOurs}`
-                    : styles.pipeCell
-                }
-              >
-                {p.stage}
-                {p.ours && (
-                  <span className={`caption ${styles.pipeMine}`}>our team</span>
-                )}
-              </li>
-            ))}
-          </ol>
-          <p className={`label ${styles.flowSubLabel}`}>Inside our stage</p>
-          <ol className={styles.flowRow}>
-            {loop.map((l) => (
-              <li
-                key={l.tag}
-                className={
-                  l.mine ? `${styles.stage} ${styles.stageMine}` : styles.stage
-                }
-              >
-                <span className={`caption ${styles.stageTag}`}>{l.tag}</span>
-                <h3 className={styles.stageTitle}>{l.title}</h3>
-                <span className={`caption ${styles.stageOwner}`}>{l.owner}</span>
-                <p className={styles.stageDetail}>{l.detail}</p>
-              </li>
-            ))}
-          </ol>
-          <p className={styles.flowReturn}>
-            <span aria-hidden="true" className={styles.flowReturnArrow}>
-              ↺
-            </span>
-            Collection statistics and model feedback set the next week&apos;s
-            targets — which is where stage 01 comes from.
-          </p>
-        </section>
-
-        {/* ── What I own ───────────────────────────────────────────────── */}
-        <section className={styles.section} aria-labelledby="own-h">
-          <h2 id="own-h" className={styles.sectionLabel}>
-            What I Own
-          </h2>
-          <p className={styles.sectionIntro}>
-            Four surfaces, one outcome: more demonstrations, more learnable.
-          </p>
-          <div className={styles.capabilities}>
-            {capabilities.map((c) => (
-              <div key={c.title} className={styles.capability}>
-                <h3 className={styles.capTitle}>{c.title}</h3>
-                <p className={styles.lead}>{c.lead}</p>
-                <p className={styles.capDesc}>{c.desc}</p>
+          <div className={styles.systems}>
+            {bridge.map((b) => (
+              <div key={b.title} className={styles.system}>
+                <div className={styles.panel}>{b.visual}</div>
+                <div>
+                  <h3 className={styles.itemTitle}>{b.title}</h3>
+                  <p className={styles.itemDesc}>{b.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* ── Systems built ────────────────────────────────────────────── */}
+        {/* ── Process ──────────────────────────────────────────────────── */}
+        <section className={styles.section} aria-labelledby="process-h">
+          <h2 id="process-h" className={styles.sectionLabel}>
+            Running a Project
+          </h2>
+          <p className={styles.result}>
+            Scope to Build took engineers 2–3 weeks. Now it takes{" "}
+            <strong>2 days</strong>.
+          </p>
+          <ol className={styles.steps}>
+            {process.map((step) => (
+              <li key={step.title} className={styles.step}>
+                <span className={styles.wrap} aria-hidden="true">
+                  <span className={styles.wrapHead} />
+                </span>
+                <div className={styles.card}>
+                  {step.visual}
+                  <h3 className={styles.stepTitle}>{step.title}</h3>
+                  {step.details.map((d) => (
+                    <p key={d.title} className={styles.detail}>
+                      <strong>{d.title}</strong>
+                      {d.desc}
+                    </p>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ── Automating the day-to-day ────────────────────────────────────── */}
         <section className={styles.section} aria-labelledby="systems-h">
           <h2 id="systems-h" className={styles.sectionLabel}>
-            Systems I Built
+            Automating the Day-to-Day
           </h2>
-          <p className={styles.sectionIntro}>
-            Two examples, and the tradeoff behind each.
+          <p className={styles.result}>
+            I work the floor, so I hit the problems first. Then I build the fix.
           </p>
-          <div className={styles.systems}>
+          <div className={`${styles.systems} ${styles.alternate}`}>
             {systems.map((sys) => (
               <div key={sys.title} className={styles.system}>
-                <h3 className={styles.systemTitle}>{sys.title}</h3>
-                <p className={styles.lead}>{sys.lead}</p>
-                <p className={styles.systemDesc}>{sys.desc}</p>
-                <span className={`caption ${styles.systemTech}`}>{sys.tech}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Translation layer ────────────────────────────────────────── */}
-        <section className={styles.section} aria-labelledby="translate-h">
-          <h2 id="translate-h" className={styles.sectionLabel}>
-            Between the AI Team and the Floor
-          </h2>
-          <p className={styles.sectionIntro}>
-            The engineers writing requirements have mostly never run a
-            controller. The operators executing them mostly aren&apos;t
-            technical. I sit between the two, because I&apos;ve done both jobs.
-          </p>
-          <div className={styles.directions}>
-            {directions.map((d) => (
-              <div key={d.from} className={styles.direction}>
-                <p className={`label ${styles.directionLabel}`}>
-                  {d.from}
-                  <span aria-hidden="true" className={styles.directionArrow}>
-                    →
-                  </span>
-                  {d.to}
-                </p>
-                <p className={styles.lead}>{d.lead}</p>
-                <p className={styles.directionDesc}>{d.desc}</p>
+                <div className={styles.panel}>{sys.visual}</div>
+                <div>
+                  <h3 className={styles.itemTitle}>{sys.title}</h3>
+                  <p className={styles.itemDesc}>{sys.desc}</p>
+                  {sys.tech && <span className={`caption ${styles.systemTech}`}>{sys.tech}</span>}
+                </div>
               </div>
             ))}
           </div>
@@ -433,8 +376,8 @@ export default function RoboforcePage() {
         {/* ── Closing statement (peak-end) ─────────────────────────────── */}
         <div className={styles.closing}>
           <p className={styles.closingText}>
-            I still run a controller. Every system here was built by
-            someone who has to use it.
+            I still run a controller. I lead the team, build the
+            tools, and use them too.
           </p>
         </div>
 
@@ -450,6 +393,11 @@ export default function RoboforcePage() {
             jonathangoenadibrata@gmail.com
           </a>
           <ul className={styles.ctaSocials}>
+            <li>
+              <a href={RESUME} download className={styles.ctaSocial}>
+                Resume <span aria-hidden="true">↓</span>
+              </a>
+            </li>
             {socials.map((s) => (
               <li key={s.label}>
                 <a

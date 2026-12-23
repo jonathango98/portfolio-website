@@ -22,7 +22,7 @@ const routes: {
   {
     path: "/roboforce",
     images: ["/images/headshot.jpg"],
-    lastModified: "2026-09-20T01:32:48-07:00", // app/roboforce/page.tsx
+    lastModified: "2026-12-23T09:00:00-08:00", // app/roboforce/page.tsx
     changeFrequency: "monthly",
     priority: 0.9,
   },
