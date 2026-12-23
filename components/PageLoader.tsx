@@ -33,9 +33,11 @@ type Silhouette = {
   /** Widths of the nav links standing left of the mode toggle. */
   navLinks: number[];
   /** The eyebrow over the headline. */
-  eyebrow: number;
+  eyebrow?: number;
   /** The two headline lines, as a share of the column they sit in. */
   title?: [string, string];
+  /** case — a Hairline figure stands beside the headline. */
+  figure?: boolean;
   /** identity — how far the tagline wraps. */
   tagline?: string[];
   /** identity — widths of the links in the hero's action row. */
@@ -85,19 +87,19 @@ const SILHOUETTES: Record<string, Silhouette> = {
   "/roboforce": {
     hero: "case",
     navLinks: WORK_NAV,
-    eyebrow: 293, // RoboForce Inc. · Robot Learning Data
-    title: ["65%", "39%"], // Teleoperation / at Scale
-    sub: ["80%", "37%"],
+    figure: true,
+    // Sized by the type, not the column, which widens once the figure stacks.
+    title: ["calc(var(--fs) * 6.5)", "calc(var(--fs) * 7.3)"], // I Teach People / to Teach Robots
+    sub: ["calc(var(--fs) * 9.6)", "calc(var(--fs) * 11.3)"],
     stats: {
       align: "lead",
       cells: [
         [135, 118],
-        [43, 143],
-        [42, 149],
+        [43, 135],
+        [42, 98],
         [13, 88],
       ],
     },
-    badge: 501,
     meta: [30, 72, 88, 54], // Role · Platforms · Controllers · Output
     labels: [147], // Where This Started
   },
@@ -208,7 +210,7 @@ function IdentityHero({ eyebrow, tagline, actions, below, labels }: Silhouette) 
     <>
       <div className={styles.identityHero}>
         <Block className={styles.portrait} />
-        <Text className={styles.eyebrow} widths={[eyebrow]} />
+        {eyebrow && <Text className={styles.eyebrow} widths={[eyebrow]} />}
         <Text
           className={styles.name}
           widths={["min(50%, 372px)", "min(71%, 536px)"]}
@@ -315,14 +317,27 @@ function SectionStub({ label }: { label: number }) {
   );
 }
 
-function CaseHero({ eyebrow, title, sub, stats, badge, meta, labels }: Silhouette) {
+function CaseHero({ eyebrow, title, sub, figure, stats, badge, meta, labels }: Silhouette) {
+  const headline = (
+    <>
+      <Text className={styles.title} widths={title ?? []} />
+      <Text className={styles.sub} widths={sub ?? []} />
+    </>
+  );
+
   return (
     <>
       <Text className={styles.back} widths={[52]} />
       <div className={styles.caseHero}>
-        <Text className={styles.eyebrow} widths={[eyebrow]} />
-        <Text className={styles.title} widths={title ?? []} />
-        <Text className={styles.sub} widths={sub ?? []} />
+        {eyebrow && <Text className={styles.eyebrow} widths={[eyebrow]} />}
+        {figure ? (
+          <div className={styles.figureLayout}>
+            <div>{headline}</div>
+            <Block className={styles.figure} />
+          </div>
+        ) : (
+          headline
+        )}
         {stats && <StatStrip {...stats} />}
         {badge && <Text className={styles.badge} widths={[badge]} />}
         {meta && <MetaGrid meta={meta} />}
@@ -337,7 +352,7 @@ function FeatureHero({ eyebrow, title, sub, meta, labels }: Silhouette) {
     <>
       <Text className={styles.back} widths={[52]} />
       <div className={styles.caseHero}>
-        <Text className={styles.eyebrow} widths={[eyebrow]} />
+        {eyebrow && <Text className={styles.eyebrow} widths={[eyebrow]} />}
         <div className={styles.featureLayout}>
           <div className={styles.featureText}>
             <Text className={styles.title} widths={title ?? []} />
