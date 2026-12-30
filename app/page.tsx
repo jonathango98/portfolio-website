@@ -70,7 +70,7 @@ const projects = [
     emoji: "🏠",
     type: "repo",
     desc: "Mac app that shows Claude Code sessions as robots in a house.",
-    href: "https://github.com/jonathango98/claudeville",
+    href: "/claudeville",
   },
   {
     title: "Side Quest",
