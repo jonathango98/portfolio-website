@@ -66,6 +66,13 @@ const experience: {
 
 const projects = [
   {
+    title: "Claudeville",
+    emoji: "🏠",
+    type: "repo",
+    desc: "Mac app that shows Claude Code sessions as robots in a house.",
+    href: "https://github.com/jonathango98/claudeville",
+  },
+  {
     title: "Side Quest",
     emoji: "🧭",
     type: "wip",
@@ -85,13 +92,6 @@ const projects = [
     type: "live",
     desc: "iPad booth that hands guests their collage by QR.",
     href: "/photobooth",
-  },
-  {
-    title: "Claudeville",
-    emoji: "🏠",
-    type: "repo",
-    desc: "Mac app that shows Claude Code sessions as robots in a house.",
-    href: "https://github.com/jonathango98/claudeville",
   },
 ];
 
