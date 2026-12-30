@@ -87,11 +87,11 @@ const projects = [
     href: "/photobooth",
   },
   {
-    title: "Snake AI",
-    emoji: "🐍",
+    title: "Claudeville",
+    emoji: "🏠",
     type: "repo",
-    desc: "RL training environment for Snake agents.",
-    href: "https://github.com/jonathango98/snake-game/",
+    desc: "Mac app that shows Claude Code sessions as robots in a house.",
+    href: "https://github.com/jonathango98/claudeville",
   },
 ];
 
