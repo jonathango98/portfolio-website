@@ -107,6 +107,10 @@
     color var(--t-fast) var(--ease-out);
 }
 
+.heroSub + .siteButton {
+  margin-top: var(--space-5);
+}
+
 .siteButton:hover {
   background: transparent;
   color: var(--ink);

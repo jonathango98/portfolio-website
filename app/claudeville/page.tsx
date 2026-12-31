@@ -6,6 +6,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { SITE_URL } from "@/app/site";
 
+const LIVE_URL = "https://claudeville.netlify.app";
 const REPO_URL = "https://github.com/jonathango98/claudeville";
 
 const description =
@@ -107,6 +108,14 @@ export default function ClaudevillePage() {
                 A Mac app that shows your Claude Code sessions as robots in a
                 house.
               </p>
+              <a
+                href={LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.siteButton}
+              >
+                Try the demo <span aria-hidden="true">↗</span>
+              </a>
             </div>
             <div className={styles.heroFigure}>
               <Hairline name="claudeville" label="A room with three robots: one at a desk, one on a sofa, and one on the rug with a speech bubble" />

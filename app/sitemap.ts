@@ -29,7 +29,7 @@ const routes: {
   {
     path: "/claudeville",
     images: ["/images/claudeville/house.png"],
-    lastModified: "2026-12-29T12:00:00-08:00", // app/claudeville/page.tsx
+    lastModified: "2026-12-30T12:00:00-08:00", // app/claudeville/page.tsx
     changeFrequency: "monthly",
     priority: 0.7,
   },
