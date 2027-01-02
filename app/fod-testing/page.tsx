@@ -321,7 +321,7 @@ export default function FodTestingPage() {
         </section>
 
         <footer className={styles.footer}>
-          <span className="caption">Jonathan Goenadibrata · 2026</span>
+          <span className="caption">Jonathan Goenadibrata · 2027</span>
         </footer>
       </main>
     </>
